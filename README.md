@@ -8,8 +8,8 @@
 <h3 align="center">Give before the earthquake. Help won't be late.<br>An earthquake relief pool on Stellar, for Türkiye and Chile.</h3>
 
 <p align="center">
-  <!-- LIVE_DEMO -->
-  <a href="https://stellar.expert/explorer/testnet/contract/CB4RFHJBEVH36UDVR4D227YGMFFP6IYO3DHJRFIO576XCAKTACUVZB7D"><b>Contract on testnet</b></a> ·
+  <a href="https://antes-two.vercel.app"><b>Live demo</b></a> ·
+  <a href="https://stellar.expert/explorer/testnet/contract/CB4RFHJBEVH36UDVR4D227YGMFFP6IYO3DHJRFIO576XCAKTACUVZB7D">Contract</a> ·
   <a href="#3-minute-jury-walkthrough">Jury walkthrough</a> ·
   <a href="#live-on-chain-proofs">On-chain proofs</a> ·
   <a href="#architecture">Architecture</a> ·
@@ -24,7 +24,7 @@
   <img alt="Rust" src="https://img.shields.io/badge/contract-Rust-b7410e">
   <img alt="Reflector" src="https://img.shields.io/badge/oracle-Reflector-f77f3f">
   <img alt="Tests" src="https://img.shields.io/badge/contract%20tests-16-0a7a4a">
-  <img alt="Next.js 16" src="https://img.shields.io/badge/Next.js-16-000">
+  <img alt="Vercel" src="https://img.shields.io/badge/deployed-Vercel-000">
 </p>
 
 ---
@@ -69,7 +69,7 @@ After an earthquake people give fast, but the money arrives late: it still has t
 | ![Payment zones after a replay](docs/img/zones.jpg) | ![Money received per city](docs/img/cities.jpg) |
 | **Payment zones** of the replay listed under on-chain proofs | **Money per city**, read from the contract's storage |
 
-<sub>Pool, payment and city figures are the contract's values on 20 December 2026.</sub>
+<sub>Figures are the contract's values after the fourth replay.</sub>
 
 ## Architecture
 
@@ -171,11 +171,25 @@ Zones grow with magnitude for a reason: in 2023 Antakya was 137 km from the epic
 | 21:08:36 | Şanlıurfa paid, 150 XLM | [`85109880…773553`](https://stellar.expert/explorer/testnet/tx/85109880c6a466da9b029fe32dfc819d65c5afb977cf8723c6af84c92c773553) |
 | 21:08:41 | Malatya paid, 75 XLM | [`7a63385a…6ee0c1`](https://stellar.expert/explorer/testnet/tx/7a63385a499a08e1ae26ee91f15f77d7e81e47e33e159caac2b22feadb6ee0c1) |
 
+**Chile, 27 February 2010, replayed the same evening.** Again 20 seconds, with zones reaching Santiago and Valparaíso:
+
+| Time (UTC) | Step | Transaction |
+|---|---|---|
+| 21:48:11 | USGS measurement reported (M 8.8) | [`c7227cf6…bad00f`](https://stellar.expert/explorer/testnet/tx/c7227cf62b5ef90108141fceb8f0cfeb08947e762fbe5de729e899bc35bad00f) |
+| 21:48:16 | EMSC measurement confirmed, shares fixed | [`f2a79a2b…8cda0f`](https://stellar.expert/explorer/testnet/tx/f2a79a2bcb51dc2030fbab83afb7f814a1d76ef34499a53b8daebdcd988cda0f) |
+| 21:48:21 | Concepción paid, 60.3 XLM | [`981c9ade…ebb161`](https://stellar.expert/explorer/testnet/tx/981c9adea5c370a3419576d0b9c9d8ded87366b3e0a1a8b9862f934f9eebb161) |
+| 21:48:21 | Chillán paid, 60.3 XLM | [`1ada64e2…32c64b`](https://stellar.expert/explorer/testnet/tx/1ada64e2fff2fb53f721bec2446063c4d7b221a7a4a25137d32674f2b132c64b) |
+| 21:48:21 | Constitución paid, 60.3 XLM | [`ba88c9c4…16c5d7`](https://stellar.expert/explorer/testnet/tx/ba88c9c4245f8c724e380f26fd9e50f37c6d4900373345e385c78d49bf16c5d7) |
+| 21:48:26 | Talca paid, 40.2 XLM | [`18a39a6a…a16790`](https://stellar.expert/explorer/testnet/tx/18a39a6ac9b008d7a0de60836eccd47d666d9fbb3a25ad49c03d81e9e3a16790) |
+| 21:48:26 | Temuco paid, 20.1 XLM | [`c462973e…61adac`](https://stellar.expert/explorer/testnet/tx/c462973e557428e4c66ba5a8686196b7f6fe430a7f08498a2f7971efbd61adac) |
+| 21:48:26 | Santiago paid, 20.1 XLM | [`e42a7dad…5b2f2d`](https://stellar.expert/explorer/testnet/tx/e42a7dadc7b298dc733d628939dd63e2de72eea2ffc962e339d091a5055b2f2d) |
+| 21:48:31 | Valparaíso paid, 20.1 XLM | [`b9db61a0…b42669`](https://stellar.expert/explorer/testnet/tx/b9db61a0cc88ee78cb0f4abf29a7fc66e0441397c61c1c68aa5c2eb6adb42669) |
+
 ## 3-minute jury walkthrough
 
 | Time | Do this | What you see |
 |---|---|---|
-| 0:00 | Open the site | The pool, its value in lira, the strongest earthquake of the last 7 days, faults and past earthquakes |
+| 0:00 | Open **https://antes-two.vercel.app** | The pool, its value in lira, the strongest earthquake of the last 7 days, faults and past earthquakes |
 | 0:20 | Scroll to **Add to the pool**, donate 1,000 XLM | A throwaway test account is made in your browser and signs the donation. No wallet needed |
 | 0:50 | Scroll up, press **Replay the earthquake** | USGS reports, the contract waits, EMSC confirms, zones open on the map, seven cities are paid |
 | 1:20 | Click any **View** link | That payment on Stellar Expert |
@@ -193,6 +207,7 @@ contracts/relief-pool/  Soroban contract (Rust)
 scripts/
   demo.sh               deploy to testnet and run a full replay
   web-setup.sh          demo households in both countries, website keys
+  deploy.sh             publish the website to Vercel
 web/                    Next.js site
   app/api/replay        report, confirm and pay, one real transaction per step
   app/api/cron          automatic watch for new earthquakes
