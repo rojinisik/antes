@@ -1,0 +1,6 @@
+target/
+.env
+.env.*
+.stellar/
+test_snapshots/
+.DS_Store
